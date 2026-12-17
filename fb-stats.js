@@ -1,2 +1,2 @@
 /* BekaWpigułce — liczba obserwujących na Facebooku (tools/fb_sync.py). */
-window.__BWP_STATS__ = {"followers": 16490, "updated_at": "2026-12-17T19:50:07Z"};
+window.__BWP_STATS__ = {"followers": 16501, "updated_at": "2026-12-17T23:08:34Z"};
