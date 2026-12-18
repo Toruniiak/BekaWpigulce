@@ -27,13 +27,12 @@
     if (!Rank.profile) {
       box.innerHTML = `<div class="welcome-card">
         <span class="eyebrow">Dołącz do gry</span>
-        <h2 class="sec-h" style="margin:6px 0 8px">Załóż konto i walcz o Mistrza tygodnia</h2>
-        <p class="muted">Konto jest darmowe. Publicznie widać tylko Twój nick i punkty.</p>
+        <h2 class="sec-h" style="margin:6px 0 8px">Podaj ksywkę i walcz o Mistrza tygodnia</h2>
+        <p class="muted">Bez konta, bez e-maila, bez hasła. Publicznie widać tylko Twoją ksywkę i punkty.</p>
         <div class="row" style="gap:10px;flex-wrap:wrap;margin-top:12px">
-          <button class="btn" id="rkJoin">Załóż konto</button><button class="btn btn--ghost" id="rkLogin">Mam konto</button>
+          <button class="btn" id="rkJoin">ZACZYNAMY!</button>
         </div></div>`;
-      box.querySelector('#rkJoin').onclick = () => Rank.openAuth('register');
-      box.querySelector('#rkLogin').onclick = () => Rank.openAuth('login');
+      box.querySelector('#rkJoin').onclick = () => Rank.openAuth();
       return;
     }
     const s = await Rank.myStats() || {};

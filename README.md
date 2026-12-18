@@ -165,7 +165,13 @@ W panelu: **Narzędzia** → *Pobierz kopię (.json)* (backup), *Przywróć z pl
 ## Co nowego w wersji 3 (czysta)
 
 - **Czysty start** — brak przykładowych memów, filmów, użytkowników i danych kontaktowych. Strona gotowa „od zera".
-- **Odpowiedzi (`odpowiedzi.html`)** — sekcja pod lejek z Facebooka: wrzucasz na FB zagadkę, link kierujesz tutaj, a strona pokazuje odpowiedź otoczoną reklamami i innymi zagadkami (więcej odsłon = więcej z AdSense). Zarządzasz w panelu → zakładka **Odpowiedzi** (przycisk „Kopiuj link" do wklejenia na FB).
+- **Odpowiedzi (`odpowiedzi/`)** — główna zakładka z rozwiązaniami gier i zagadek. Każda pozycja
+  ma własną, statyczną podstronę (`odpowiedzi/zagadka-01/` … `zagadka-30/`) z własnym tytułem,
+  opisem i Open Graph, więc link wklejony na Facebooku od razu pokazuje właściwą odpowiedź —
+  bez logowania i bez czekania na JavaScript. Treść generuje `tools/build_games.py`
+  z `tools/gry_data.json`; dopisanie kolejnych gier to dopisanie wpisów i ponowne uruchomienie
+  generatora (`python3 tools/build_games.py --src <katalog_z_grafikami>`).
+- **Archiwum odpowiedzi (`odpowiedzi.html`)** — starsza sekcja pod lejek z Facebooka: wrzucasz na FB zagadkę, link kierujesz tutaj, a strona pokazuje odpowiedź otoczoną reklamami i innymi zagadkami (więcej odsłon = więcej z AdSense). Zarządzasz w panelu → zakładka **Odpowiedzi** (przycisk „Kopiuj link" do wklejenia na FB).
 - **Publikacja treści (`content.js`)** — strona to front-end na localStorage, więc Twoje zmiany w panelu domyślnie widzisz tylko Ty. Aby zobaczyli je WSZYSCY: panel → **Narzędzia → Publikuj treść**, pobierz `content.js` i wgraj go do repozytorium (nadpisz istniejący). Plik `content.js` ma pierwszeństwo nad danymi w przeglądarce.
 - **Nowe gry z rekordami** — Wężyk, Motorek (endless runner), Saper, Ubieranka. Rekordy zapisują się lokalnie (per przeglądarka).
 - **Lepsze quizy** — 3 quizy (Logika i zagadki, Wiedza ogólna, Polska — ciekawostki), edytor obsługuje wiele quizów.

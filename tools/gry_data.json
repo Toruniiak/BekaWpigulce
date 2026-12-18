@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "sets": [
+    {
+      "id": "zagadki-2026-12",
+      "slug": "zagadka",
+      "name": "Zagadki z Facebooka — zestaw 1",
+      "description": "Pierwsze 30 zagadek obrazkowych Beka w pigułce wraz z rozwiązaniami.",
+      "base_path": "odpowiedzi"
+    }
+  ],
+  "categories": {
+    "matematyka": "Matematyczne",
+    "logika": "Logiczne",
+    "slowa": "Słowne",
+    "spostrzegawczosc": "Spostrzegawczość",
+    "wiedza": "Wiedza",
+    "opisowe": "Opisowe"
+  },
+  "games": [
+    {"nr": 1,  "title": "Ciąg liczb — co dalej?",                    "category": "matematyka",      "answer": "32",                   "explain": "Każda kolejna liczba jest dwa razy większa od poprzedniej."},
+    {"nr": 2,  "title": "Co tu nie pasuje?",                         "category": "logika",          "answer": "STÓŁ",                 "explain": "Kot, pies i koń to zwierzęta. Stół jest meblem."},
+    {"nr": 3,  "title": "Ile miesięcy ma 28 dni?",                   "category": "logika",          "answer": "12",                   "explain": "Każdy z 12 miesięcy ma co najmniej 28 dni."},
+    {"nr": 4,  "title": "Policz siódemki",                           "category": "spostrzegawczosc","answer": "4",                    "explain": "Cyfra 7 pojawia się cztery razy."},
+    {"nr": 5,  "title": "Ułóż słowo z liter A, K, O, T",             "category": "slowa",           "answer": "KOTA",                 "explain": "Z liter A, K, O, T można ułożyć słowo „KOTA”."},
+    {"nr": 6,  "title": "Kilogram piór czy kilogram żelaza?",        "category": "logika",          "answer": "WAŻĄ TYLE SAMO",       "explain": "Jeden kilogram piór i jeden kilogram żelaza ważą po kilogramie."},
+    {"nr": 7,  "title": "Dokończ przysłowie: gdzie kucharek sześć…", "category": "slowa",           "answer": "TAM NIE MA CO JEŚĆ",   "explain": "To znane dokończenie przysłowia: „Gdzie kucharek sześć, tam nie ma co jeść”."},
+    {"nr": 8,  "title": "Kolejność działań: 8 + 2 × 3",              "category": "matematyka",      "answer": "14",                   "explain": "Najpierw mnożenie: 2 × 3 = 6. Potem 8 + 6 = 14."},
+    {"nr": 9,  "title": "Zgadnij zwierzę po opisie",                 "category": "opisowe",         "answer": "ŻYRAFA",               "explain": "Długa szyja i sięganie do wysokich gałęzi wskazują na żyrafę."},
+    {"nr": 10, "title": "Znajdź inny zapis",                         "category": "spostrzegawczosc","answer": "TRZECI ZAPIS",         "explain": "Tylko trzeci zapis to ABBB. Pozostałe to ABBA."},
+    {"nr": 11, "title": "Jaki dzień trzy dni po wtorku?",            "category": "logika",          "answer": "PIĄTEK",               "explain": "Po wtorku są środa, czwartek i piątek."},
+    {"nr": 12, "title": "Zagadka z zapałkami",                       "category": "logika",          "answer": "ZADANIE NIEJEDNOZNACZNE", "explain": "Układ zapałek nie został pokazany, więc nie da się rzetelnie potwierdzić jednego rozwiązania.", "flag": "Zagadka wymaga poprawy — treść pytania jest niepełna."},
+    {"nr": 13, "title": "Ma zęby, a nie gryzie",                     "category": "opisowe",         "answer": "GRZEBIEŃ",             "explain": "Grzebień ma zęby, ale nie służą one do jedzenia."},
+    {"nr": 14, "title": "Ile liter ma słowo „DOM”?",                 "category": "slowa",           "answer": "3",                    "explain": "Słowo „DOM” składa się z trzech liter."},
+    {"nr": 15, "title": "Dłoń do ręki, jak… do nogi",                "category": "logika",          "answer": "STOPA",                "explain": "Dłoń jest częścią ręki, a stopa częścią nogi."},
+    {"nr": 16, "title": "Zabrałeś dwa jabłka — ile masz?",           "category": "logika",          "answer": "2",                    "explain": "Zabrałeś dwa jabłka, więc masz dwa."},
+    {"nr": 17, "title": "Ciąg liczb co 5 — co dalej?",               "category": "matematyka",      "answer": "25",                   "explain": "Do każdej liczby dodajemy 5."},
+    {"nr": 18, "title": "Przedmiot na literę K",                     "category": "slowa",           "answer": "ZAGADKA MA BŁĄD",      "explain": "„Kłódka” nie kończy się na K. Treść pytania wymaga poprawienia przed publikacją.", "flag": "Zagadka wymaga poprawy — treść pytania zawiera błąd."},
+    {"nr": 19, "title": "Który z nich jest ssakiem?",                "category": "wiedza",          "answer": "B",                    "explain": "Wieloryb jest ssakiem. Ryby oddychają skrzelami, a nietoperze są ssakami."},
+    {"nr": 20, "title": "Można to złapać, choć nie jest przedmiotem","category": "opisowe",         "answer": "PRZEZIĘBIENIE",        "explain": "Można „złapać” przeziębienie, choć nie jest ono przedmiotem."},
+    {"nr": 21, "title": "Ciąg liter: A, C, E, G, ?",                 "category": "slowa",           "answer": "I",                    "explain": "W ciągu przeskakujemy co jedną literę: A, C, E, G, I."},
+    {"nr": 22, "title": "Co łączy zamek, klucz i drzwi?",            "category": "logika",          "answer": "OTWIERANIE",           "explain": "Zamek, klucz i drzwi łączy otwieranie oraz zamykanie."},
+    {"nr": 23, "title": "Ile reszty z 10 zł?",                       "category": "matematyka",      "answer": "3 ZŁ",                 "explain": "10 zł − 7 zł = 3 zł."},
+    {"nr": 24, "title": "Ile kotów w ciągu?",                        "category": "spostrzegawczosc","answer": "DWA KOTY",             "explain": "Kot pojawia się na pierwszym i czwartym miejscu."},
+    {"nr": 25, "title": "Ma miasta i lasy, ale bez domów i drzew",   "category": "opisowe",         "answer": "MAPA",                 "explain": "Mapa przedstawia miasta i lasy, ale nie zawiera prawdziwych domów ani drzew."},
+    {"nr": 26, "title": "Ile trójkątów widzisz?",                    "category": "spostrzegawczosc","answer": "6",                    "explain": "Na grafice widać sześć osobnych trójkątów."},
+    {"nr": 27, "title": "Kto śpi w gawrze?",                         "category": "wiedza",          "answer": "NIEDŹWIEDŹ",           "explain": "Gawra to legowisko, w którym niedźwiedź może spędzać okres zimowy."},
+    {"nr": 28, "title": "Co nie jest warzywem korzeniowym?",         "category": "wiedza",          "answer": "JABŁKO",               "explain": "Marchew, pietruszka i seler to warzywa korzeniowe; jabłko jest owocem."},
+    {"nr": 29, "title": "Im więcej zabierasz, tym większa",          "category": "opisowe",         "answer": "DZIURA",               "explain": "Im więcej ziemi wykopujesz, tym większa robi się dziura."},
+    {"nr": 30, "title": "Cztery córki i jeden brat — ile dzieci?",   "category": "logika",          "answer": "5",                    "explain": "Cztery córki mają jednego wspólnego brata: razem pięcioro dzieci."}
+  ]
+}

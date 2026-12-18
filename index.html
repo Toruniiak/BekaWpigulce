@@ -22,7 +22,7 @@
 <meta property="og:url" content="https://bekawpigulce.pl/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://bekawpigulce.pl/img/brand/og-image.png">
-<link rel="stylesheet" href="style.css?v=20261125f">
+<link rel="stylesheet" href="style.css?v=20261218a">
 </head>
 <body data-page="home">
 
@@ -67,9 +67,9 @@
         <div style="font-size:2rem">🎮</div><b style="margin:6px 0 2px">Gry i quizy</b>
         <span class="muted micro">10 gier, 39 quizów, osiągnięcia</span>
       </a>
-      <a class="card center" href="odpowiedzi.html" style="text-decoration:none;padding:22px 12px">
-        <div style="font-size:2rem">🕵️</div><b style="margin:6px 0 2px">Zagadki</b>
-        <span class="muted micro">łamigłówki + odpowiedzi z wyjaśnieniem</span>
+      <a class="card center" href="odpowiedzi/" style="text-decoration:none;padding:22px 12px">
+        <div style="font-size:2rem">🕵️</div><b style="margin:6px 0 2px">Odpowiedzi</b>
+        <span class="muted micro">rozwiązania zagadek z wyjaśnieniem</span>
       </a>
       <a class="card center" href="filmy.html" style="text-decoration:none;padding:22px 12px">
         <div style="font-size:2rem">🎬</div><b style="margin:6px 0 2px">Filmy</b>
@@ -92,7 +92,7 @@
   <section class="block" id="answers" hidden>
     <div class="sec-head">
       <h2 class="sec-h">Odpowiedzi do <span class="ac">zagadek</span></h2>
-      <a class="sec-link" href="odpowiedzi.html">Wszystkie →</a>
+      <a class="sec-link" href="odpowiedzi/">Wszystkie →</a>
     </div>
     <p class="muted" style="margin:-6px 0 16px;max-width:60ch">Rozwiązania zagadek i iluzji z naszego Facebooka. Zgadłeś? Sprawdź 👇</p>
     <div class="ans-grid" id="answersGrid"></div>
@@ -173,17 +173,18 @@
 </main>
 
 <!-- skrypty: najpierw dane, potem powłoka, na końcu logika strony -->
-<script src="content.js?v=20261125f"></script>
+<script src="content.js?v=20261218a"></script>
 <script>/* posty z FB: świeża wersja co 2 min (omija cache przeglądarki) */document.write('<script src="fb-content.js?v='+Math.floor(Date.now()/120000)+'"><\/script>');</script>
 <script>document.write('<script src="fb-stats.js?v='+Math.floor(Date.now()/120000)+'"><\/script>');</script>
-<script src="quizy-plus.js?v=20261125f"></script>
-<script src="db.js?v=20261125f"></script>
-<script src="shell.js?v=20261125f"></script>
+<script src="quizy-plus.js?v=20261218a"></script>
+<script src="db.js?v=20261218a"></script>
+<script src="shell.js?v=20261218a"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
-<script src="supabase-config.js?v=20261125f"></script>
-<script src="ranking.js?v=20261125f"></script>
-<script src="cards.js?v=20261125f"></script>
-<script src="home.js?v=20261125f"></script>
-<script src="codziennie.js?v=20261125f"></script>
+<script src="supabase-config.js?v=20261218a"></script>
+<script src="ranking.js?v=20261218a"></script>
+<script src="cards.js?v=20261218a"></script>
+<script src="gry.js?v=20261218a"></script>
+<script src="home.js?v=20261218a"></script>
+<script src="codziennie.js?v=20261218a"></script>
 </body>
 </html>

@@ -78,7 +78,7 @@
 
   /* ---- kalendarz tygodnia --------------------------------------------- */
   const WEEK = [
-    { d: 'Pon', n: 'Zagadkowy poniedziałek', i: '🧩', href: 'odpowiedzi.html' },
+    { d: 'Pon', n: 'Zagadkowy poniedziałek', i: '🧩', href: 'odpowiedzi/' },
     { d: 'Wt', n: 'Quizowy wtorek', i: '🧠', href: 'rozrywka.html#quizy' },
     { d: 'Śr', n: 'Środa z PRL-em', i: '📻', href: 'memy.html?cat=nostalgia' },
     { d: 'Czw', n: 'Turniej gry tygodnia', i: '🏆', href: 'ranking.html' },
@@ -165,8 +165,8 @@
           <span class="rk-av">${e(r.avatar)}</span><span class="rk-nick">${e(r.nick)}</span><b class="rk-pts">${r.pts} pkt</b></li>`).join('')
           : '<li class="rk-empty muted">Ranking dopiero rusza — zgarnij pierwsze miejsce! 🚀</li>'}</ol>
         <p class="muted micro" style="margin-top:8px">Turniej tygodnia: <b>${e(g.name)}</b>. Punkty za wizyty, zadania dnia, quizy i gry.</p>
-        ${me ? '' : '<button class="btn btn--sm" id="homeJoin" style="margin-top:8px">Załóż konto i walcz o Mistrza tygodnia</button>'}`;
-      const j = box.querySelector('#homeJoin'); if (j) j.onclick = () => Rank.openAuth('register');
+        ${me ? '' : '<button class="btn btn--sm" id="homeJoin" style="margin-top:8px">Podaj ksywkę i walcz o Mistrza tygodnia</button>'}`;
+      const j = box.querySelector('#homeJoin'); if (j) j.onclick = () => Rank.openAuth();
     });
   }
 })();

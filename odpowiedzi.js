@@ -47,9 +47,10 @@
     const fbRiddles = DB.memes.approved().filter(m => m.source === 'facebook' && m.category === 'zagadki')
       .sort((a, b) => b.created_at.localeCompare(a.created_at)).slice(0, 24);
     root.innerHTML = `
-      <span class="eyebrow">Strefa odpowiedzi</span>
+      <p class="muted micro" style="margin-bottom:10px"><a href="odpowiedzi/">← Wszystkie odpowiedzi do zagadek i gier</a></p>
+      <span class="eyebrow">Archiwum</span>
       <h1 style="font-family:var(--disp);font-weight:900;font-size:clamp(2rem,6vw,3.2rem);letter-spacing:-.02em">
-        Odpowiedzi <span style="color:var(--yellow)">do zagadek</span> ✅</h1>
+        Odpowiedzi <span style="color:var(--yellow)">z Facebooka</span> ✅</h1>
       <p class="muted" style="max-width:60ch;margin-top:8px">Rozwiązania i wyjaśnienia do zagadek, quizów i iluzji z naszego Facebooka. Kliknij, sprawdź, czy miałeś rację — i wpadnij po więcej.</p>
       ${adBox('top')}
       ${fbRiddles.length ? `<h2 class="sec-h" style="margin:8px 0 14px">Najnowsze <span class="ac">zagadki z Facebooka</span></h2>
@@ -75,7 +76,7 @@
     const shareUrl = encodeURIComponent(location.href);
     const shareTxt = encodeURIComponent((a.title || 'Zagadka') + ' — sprawdź odpowiedź:');
     root.innerHTML = `
-      <a class="ans-back" href="odpowiedzi.html">← Wszystkie odpowiedzi</a>
+      <a class="ans-back" href="odpowiedzi/">← Wszystkie odpowiedzi</a>
       <span class="eyebrow">Odpowiedź na zagadkę z Facebooka</span>
       <h1 class="ans-title">${e(a.title || a.question)}</h1>
       ${a.question ? `<div class="ans-q"><b>Pytanie:</b> ${e(a.question)}</div>` : ''}
@@ -95,7 +96,7 @@
       ${others.length ? `
         <section class="block" style="padding-top:8px">
           <div class="sec-head"><h2 class="sec-h">Inne <span class="ac">zagadki</span></h2>
-            <a class="sec-link" href="odpowiedzi.html">Wszystkie →</a></div>
+            <a class="sec-link" href="odpowiedzi/">Wszystkie →</a></div>
           <div class="ans-grid">${others.map(card).join('')}</div>
         </section>` : ''}
       <div class="card" style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between">
@@ -119,7 +120,7 @@
         <div style="font-size:2.6rem">🤔</div>
         <p style="font-weight:600;margin-top:8px">Nie znaleziono tej odpowiedzi.</p>
         <p class="muted">Może została usunięta. Zobacz pozostałe:</p>
-        <a class="btn" style="margin-top:12px" href="odpowiedzi.html">Wszystkie odpowiedzi</a></div>`;
+        <a class="btn" style="margin-top:12px" href="odpowiedzi/">Wszystkie odpowiedzi</a></div>`;
     }
   } else renderList();
 })();

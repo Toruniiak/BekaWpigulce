@@ -67,19 +67,37 @@
   if (featList.length) { const fg = $('#featuredGrid'); featList.forEach(m => fg.appendChild(Cards.meme(m))); }
   else hide('#featured');
 
-  /* --- Odpowiedzi (lejek z FB) --- */
-  const ans = DB.answers.published().slice(0, 3);
-  if (ans.length) {
+  /* --- Odpowiedzi (lejek z FB) ---
+     Najpierw gry i zagadki z gry.js (własne podstrony), a gdy ich nie ma —
+     odpowiedzi dodane ręcznie w panelu. */
+  (function answersTeaser() {
+    const gry = (window.__BWP_GRY__ && Array.isArray(window.__BWP_GRY__.games))
+      ? window.__BWP_GRY__.games.filter(g => g.published).slice(0, 4) : [];
+    if (gry.length) {
+      $('#answers').hidden = false;
+      $('#answersGrid').className = 'gry-grid';
+      $('#answersGrid').innerHTML = gry.map(g => `
+        <a class="gry-card" href="${DB.util.esc(g.path)}/">
+          <span class="gry-thumb"><img src="${DB.util.esc(g.thumb)}" alt="" width="540" height="675" loading="lazy" decoding="async"></span>
+          <span class="gry-card-body">
+            <span class="gry-nr">#${String(g.nr).padStart(2, '0')} · ${DB.util.esc(g.category_name)}</span>
+            <span class="gry-h">${DB.util.esc(g.title)}</span>
+            <span class="gry-go">Zobacz odpowiedź →</span>
+          </span></a>`).join('');
+      return;
+    }
+    const ans = DB.answers.published().slice(0, 3);
+    if (!ans.length) return;
     $('#answers').hidden = false;
     $('#answersGrid').innerHTML = ans.map(a => `
       <a class="ans-card" href="odpowiedzi.html?a=${encodeURIComponent(a.slug)}">
-        ${a.image ? `<div class="ans-thumb"><img src="${DB.util.esc(a.image)}" alt=""></div>` : `<div class="ans-thumb ans-thumb--ph">✅</div>`}
+        ${a.image ? `<div class="ans-thumb"><img src="${DB.util.esc(a.image)}" alt="" loading="lazy"></div>` : `<div class="ans-thumb ans-thumb--ph">✅</div>`}
         <div class="ans-card-body">
           <span class="eyebrow">Zagadka z FB</span>
           <h3>${DB.util.esc(a.title || a.question || 'Odpowiedź')}</h3>
           <span class="ans-go">Zobacz odpowiedź →</span>
         </div></a>`).join('');
-  }
+  })();
 
   /* --- Mem dnia (chowa lewą kolumnę gdy brak; sonda zostaje) --- */
   const mod = DB.memes.memOfDay();

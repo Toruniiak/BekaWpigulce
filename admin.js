@@ -144,6 +144,7 @@
         <div class="grid grid-3" style="margin-bottom:8px">
           <div class="stat-tile green"><b id="visitTotal">…</b><span>Wejścia na stronę (łącznie)</span></div>
           <div class="stat-tile"><b id="visitUnique">…</b><span>Unikalni odwiedzający</span></div>
+          <div class="stat-tile"><b id="visitNew">…</b><span>Nowi użytkownicy (ksywka)</span></div>
           ${(() => {
             const fb = DB.raw.fb();
             const n = fb ? fb.posts.length : 0;
@@ -156,6 +157,12 @@
           <div class="bars">${bars}</div>
         </div>
         <div class="adm-card">
+          <div class="adm-section-title">📊 Wejścia w sekcje (od resetu ${esc(UI.RESET_TAG.replace('reset-', ''))})</div>
+          <div class="grid grid-3" id="sectionStats">
+            ${UI.SECTION_KEYS.map(k => `<div class="stat-tile"><b id="sec-${k}">…</b><span>${k}</span></div>`).join('')}
+          </div>
+        </div>
+        <div class="adm-card">
           <div class="adm-section-title">Podsumowanie głosów</div>
           <p class="muted">Na plus: <b style="color:var(--yellow)">${s.votes_up}</b> · na minus: <b style="color:var(--red)">${s.votes_down}</b> · łącznie memów w bazie: <b>${s.memes_total}</b>.</p>
         </div>`;
@@ -164,7 +171,9 @@
          /get nie podbija licznika — tylko odczytuje. 404 = nikt jeszcze nie wszedł. */
       (function loadVisitStats() {
         const API = 'https://abacus.jasoncameron.dev', NS = 'bekawpigulce.pl';
-        [[UI.VISIT_KEYS[0], 'visitTotal'], [UI.VISIT_KEYS[1], 'visitUnique']].forEach(([key, id]) => {
+        const pairs = [[UI.VISIT_KEYS[0], 'visitTotal'], [UI.VISIT_KEYS[1], 'visitUnique'], [UI.VISIT_KEYS[2], 'visitNew']]
+          .concat(UI.SECTION_KEYS.map(k => ['sekcja-' + k + '-' + UI.RESET_TAG, 'sec-' + k]));
+        pairs.forEach(([key, id]) => {
           fetch(API + '/get/' + NS + '/' + key)
             .then(r => r.ok ? r.json() : { value: 0 })
             .then(j => { const n = el(id); if (n) n.textContent = Number(j.value || 0).toLocaleString('pl-PL'); })

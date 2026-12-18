@@ -2,7 +2,7 @@
    BekaWpigułce — KONTA, PUNKTY, RANKINGI  (ranking.js)
    ----------------------------------------------------------------------------
    Globalny obiekt `Rank` (backend: Supabase, schemat w supabase/ranking.sql):
-     • Rank.openAuth()            — okno logowania / rejestracji (e-mail + hasło + nick)
+     • Rank.openAuth()            — okno ksywki (bez konta, bez e-maila, bez hasła)
      • Rank.award(kind, ref, val) — punkty: visit / task / game / quiz (liczy SERWER)
      • Rank.submitScore(gra, pkt) — najlepszy wynik w turnieju tygodnia
      • Rank.leaderboard(okres), Rank.gameBoard(gra), Rank.myStats(), Rank.lastWeek()
@@ -72,82 +72,100 @@ const Rank = (() => {
     return { code, name: GAME_NAMES[code] };
   }
 
-  /* ---- logowanie / rejestracja ---------------------------------------- */
-  function openAuth(mode = 'login') {
+  /* ---- ksywka zamiast konta -------------------------------------------
+     Nie ma rejestracji, e-maila ani hasła. Użytkownik podaje ksywkę, a my
+     zakładamy anonimową sesję w Supabase (token w przeglądarce). Dzięki temu:
+       • punkty i rekordy nadal liczy serwer (RLS + funkcje security definer),
+       • wpisanie cudzej ksywki NIE daje dostępu do cudzych punktów — liczy się
+         sesja, a nie wpisany tekst; zajęta ksywka dostaje od bazy inną końcówkę.
+     Gdy anonimowe logowanie jest w projekcie wyłączone, strona działa dalej —
+     ksywka zostaje zapisana lokalnie, a ranking jest tylko do odczytu.       */
+  async function signInNick(nick) {
+    if (!sb) return null;
+    const n = String(nick || '').trim().slice(0, 20);
+    const { data: { session } } = await sb.auth.getSession();
+    if (session) {                                   // już mamy sesję — tylko zmiana ksywki
+      await setNick(n);
+      return profile;
+    }
+    if (!sb.auth.signInAnonymously) return null;
+    const { error } = await sb.auth.signInAnonymously({ data: { nick: n } });
+    if (error) return null;
+    await loadProfile();
+    emit(); renderChip();
+    try { award('visit'); } catch (e) { /* punkty są dodatkiem, nie wymogiem */ }
+    return profile;
+  }
+
+  /* Zmiana ksywki istniejącego profilu (polityka RLS: tylko własny wiersz). */
+  async function setNick(nick) {
+    if (!sb || !profile) return null;
+    const n = String(nick || '').trim().slice(0, 20);
+    if (!n || n === profile.nick) return profile;
+    const { data: free } = await sb.rpc('nick_available', { p_nick: n });
+    if (free === false) { UI.toast('Ta ksywka jest już zajęta — wybierz inną', 'err', 3200); return profile; }
+    const { data: { session } } = await sb.auth.getSession();
+    if (!session) return profile;
+    const { error } = await sb.from('profiles').update({ nick: n }).eq('id', session.user.id);
+    if (error) { UI.toast('Nie udało się zmienić ksywki', 'err'); return profile; }
+    await loadProfile(); emit(); renderChip();
+    return profile;
+  }
+
+  /* Okno „konto": pokazuje ksywkę albo prosi o nią. */
+  function openAuth() {
     if (typeof UI === 'undefined') return;
-    if (!ready) return UI.toast('Konta i rankingi uruchamiamy lada chwila 🔧', 'info', 3000);
-    if (profile) {
+    const local = (typeof DB !== 'undefined' && DB.users.current()) || null;
+    const nick = profile ? profile.nick : (local ? local.name : '');
+    const avatar = profile ? profile.avatar : (local ? local.avatar : '🙂');
+
+    if (nick) {
       const body = UI.modal(`
-        <p style="margin-bottom:14px">Zalogowano jako <b>${esc(profile.avatar)} ${esc(profile.nick)}</b>.</p>
+        <p style="margin-bottom:14px">Grasz jako <b>${esc(avatar)} ${esc(nick)}</b>.</p>
+        <div class="field"><label for="rkNick">Zmień ksywkę</label>
+          <input id="rkNick" maxlength="20" value="${esc(nick)}"></div>
+        <p class="gate-err" id="rkErr"></p>
         <div class="row" style="gap:10px;flex-wrap:wrap">
-          <a class="btn" href="ranking.html">Mój ranking 🏆</a>
+          <button class="btn" id="rkSave">Zapisz ksywkę</button>
+          <a class="btn btn--ghost" href="ranking.html">Mój ranking 🏆</a>
           <button class="btn btn--ghost" id="rkOut">Wyloguj</button>
-        </div>`, { title: '👤 Twoje konto' });
-      body.querySelector('#rkOut').onclick = async () => { await sb.auth.signOut(); UI.closeModal(); UI.toast('Wylogowano', 'info'); };
+        </div>`, { title: '👤 Twoja ksywka' });
+      body.querySelector('#rkSave').onclick = async () => {
+        const r = UI.cleanNick(body.querySelector('#rkNick').value);
+        if (!r.ok) { body.querySelector('#rkErr').textContent = r.err; return; }
+        DB.users.login(r.value);
+        if (ready) await signInNick(r.value);
+        UI.closeModal(); UI.toast('Zapisano ksywkę ✅', 'ok');
+        setTimeout(() => location.reload(), 500);
+      };
+      body.querySelector('#rkOut').onclick = async () => {
+        if (sb) { try { await sb.auth.signOut(); } catch (e) {} }
+        DB.users.logout();
+        UI.closeModal(); UI.toast('Wylogowano', 'info');
+        setTimeout(() => location.reload(), 500);
+      };
       return;
     }
-    const reg = mode === 'register';
-    const body = UI.modal(`
-      <div class="row" style="gap:8px;margin-bottom:14px">
-        <button class="fchip ${reg ? '' : 'on'}" data-m="login">Logowanie</button>
-        <button class="fchip ${reg ? 'on' : ''}" data-m="register">Załóż konto</button>
-      </div>
-      ${reg ? `<div class="field"><label>Nick w rankingu (3–20 znaków)</label><input id="rkNick" maxlength="20" placeholder="np. MistrzBeki"></div>` : ''}
-      <div class="field"><label>E-mail</label><input id="rkMail" type="email" autocomplete="email" placeholder="ty@example.com"></div>
-      <div class="field"><label>Hasło${reg ? ' (min. 8 znaków)' : ''}</label><input id="rkPass" type="password" autocomplete="${reg ? 'new-password' : 'current-password'}"></div>
-      <button class="btn btn--block" id="rkGo">${reg ? 'Załóż konto i graj o ranking' : 'Zaloguj'}</button>
-      <p class="micro muted" style="margin-top:10px">Publicznie widać tylko nick i punkty. E-mail służy wyłącznie do logowania.</p>
-      ${reg ? '' : '<button class="btn btn--ghost btn--sm" id="rkReset" style="margin-top:6px">Nie pamiętam hasła</button>'}`,
-      { title: reg ? '🏆 Dołącz do rankingu' : '🔑 Zaloguj się' });
-    body.querySelectorAll('[data-m]').forEach(b => b.onclick = () => openAuth(b.dataset.m));
-    const go = body.querySelector('#rkGo');
-    go.onclick = async () => {
-      const mail = body.querySelector('#rkMail').value.trim(), pass = body.querySelector('#rkPass').value;
-      if (!/^\S+@\S+\.\S+$/.test(mail)) return UI.toast('Podaj poprawny e-mail', 'err');
-      go.disabled = true;
-      try {
-        if (reg) {
-          const nick = body.querySelector('#rkNick').value.trim();
-          if (!/^[A-Za-z0-9_.ąćęłńóśźżĄĆĘŁŃÓŚŹŻ -]{3,20}$/.test(nick)) throw new Error('Nick: 3–20 znaków (litery, cyfry, spacja, _ . -)');
-          if (pass.length < 8) throw new Error('Hasło musi mieć min. 8 znaków');
-          const { data: free } = await sb.rpc('nick_available', { p_nick: nick });
-          if (free === false) throw new Error('Ten nick jest już zajęty');
-          const { data, error } = await sb.auth.signUp({ email: mail, password: pass, options: { data: { nick }, emailRedirectTo: location.origin + '/ranking.html' } });
-          if (error) throw error;
-          UI.closeModal();
-          if (data.session) { UI.toast(`Witaj w rankingu, ${nick}! 🎉`, 'ok', 3000); award('visit'); }
-          else UI.toast('Sprawdź skrzynkę e-mail i kliknij link aktywacyjny 📬', 'info', 5000);
-        } else {
-          const { error } = await sb.auth.signInWithPassword({ email: mail, password: pass });
-          if (error) throw error;
-          UI.closeModal(); UI.toast('Zalogowano 👋', 'ok'); award('visit');
-        }
-      } catch (err) {
-        const m = String(err.message || err);
-        UI.toast(/Invalid login/.test(m) ? 'Zły e-mail lub hasło' : /registered/.test(m) ? 'Ten e-mail ma już konto — zaloguj się' : m, 'err', 3500);
-      } finally { go.disabled = false; }
-    };
-    const rs = body.querySelector('#rkReset');
-    if (rs) rs.onclick = async () => {
-      const mail = body.querySelector('#rkMail').value.trim();
-      if (!/^\S+@\S+\.\S+$/.test(mail)) return UI.toast('Wpisz najpierw e-mail', 'err');
-      await sb.auth.resetPasswordForEmail(mail, { redirectTo: location.origin + '/ranking.html' });
-      UI.toast('Wysłaliśmy link do zmiany hasła 📬', 'info', 4000);
-    };
+    UI.askNick({ title: 'Dołącz do beki', lead: 'Podaj swoją ksywkę, aby rozpocząć zabawę.' })
+      .then(() => setTimeout(() => location.reload(), 400));
   }
 
   /* ---- przycisk konta w menu ------------------------------------------ */
   function renderChip() {
     const chip = document.getElementById('userChip');
     if (!chip || !ready) return;
-    chip.textContent = profile ? `${profile.avatar} ${profile.nick}` : 'Zaloguj / Ranking';
-    chip.classList.toggle('chip--ghost', !profile);
+    const local = (typeof DB !== 'undefined' && DB.users.current()) || null;
+    const nick = profile ? profile.nick : (local ? local.name : '');
+    const avatar = profile ? profile.avatar : (local ? local.avatar : '🙂');
+    chip.textContent = nick ? `${avatar} ${nick}` : 'Podaj ksywkę';
+    chip.classList.toggle('chip--ghost', !nick);
     chip.onclick = () => openAuth();
   }
   document.addEventListener('DOMContentLoaded', () => { whenReady.then(renderChip); });
 
   return {
     ready, award, submitScore, leaderboard, gameBoard, lastWeek, myStats, gameOfWeek, openAuth,
+    signInNick, setNick,
     onChange: fn => listeners.push(fn), get profile() { return profile; }, whenReady, SCORE_GAMES, GAME_NAMES, esc
   };
 })();
