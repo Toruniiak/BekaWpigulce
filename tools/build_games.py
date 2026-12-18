@@ -6,7 +6,8 @@ Skrypt:
   1. przenosi/optymalizuje grafiki do img/gry/<zestaw>/,
   2. generuje gry.js (dane dla przeglądarki),
   3. generuje statyczne podstrony: odpowiedzi/index.html oraz
-     odpowiedzi/<slug>-NN/index.html (własne meta title/description + Open Graph).
+     odpowiedzi/<slug>-NN/index.html (własne meta title/description + Open Graph),
+  4. generuje docs/LINKI-ODPOWIEDZI.txt — listę linków do komentarzy na Facebooku.
 
 Dodanie kolejnych gier = dopisanie wpisów do gry_data.json i ponowne
 uruchomienie skryptu. Nic więcej nie trzeba przebudowywać.
@@ -249,6 +250,40 @@ def build_page(g, games, out_dir):
     write(os.path.join(out_dir, 'index.html'), html)
 
 
+def build_links(games, generated_at):
+    """Lista linków do wklejania w komentarzach na Facebooku.
+    Generowana z tych samych danych co podstrony, więc nie da się jej rozjechać."""
+    L = []
+    L.append('LINKI DO ODPOWIEDZI — BekaWpigułce')
+    L.append('Wygenerowane: %s · %d zagadek' % (generated_at[:10], len(games)))
+    L.append('Wklejaj link w komentarzu pod odpowiednim postem na Facebooku.')
+    L.append('Plik generuje tools/build_games.py — nie edytuj ręcznie.')
+    L.append('=' * 72)
+    L.append('')
+    L.append('--- SAME LINKI (do szybkiego kopiowania) ---')
+    L.append('')
+    for g in games:
+        L.append('%s/%s/' % (SITE, g['path']))
+    L.append('')
+    L.append('=' * 72)
+    L.append('')
+    L.append('--- LINKI Z OPISEM (żeby dopasować do właściwego posta) ---')
+    L.append('')
+    for g in games:
+        L.append('ZAGADKA #%02d — %s' % (g['nr'], g['title']))
+        L.append('  Kategoria:   %s' % g['category_name'])
+        L.append('  Odpowiedź:   %s' % g['answer'])
+        L.append('  Wyjaśnienie: %s' % g['explain'])
+        if g.get('flag'):
+            L.append('  UWAGA: %s' % g['flag'])
+        L.append('  LINK: %s/%s/' % (SITE, g['path']))
+        L.append('')
+    L.append('=' * 72)
+    L.append('Wszystkie odpowiedzi: %s/odpowiedzi/' % SITE)
+    L.append('')
+    return '\n'.join(L)
+
+
 def write(path, text):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, 'w', encoding='utf-8') as f:
@@ -330,7 +365,10 @@ def main():
           '   NIE edytuj ręcznie — zmieniaj tools/gry_data.json i uruchom generator. */\n'
           'window.__BWP_GRY__ = ' + json.dumps(payload, ensure_ascii=False) + ';\n')
 
-    print(f'OK: {len(pub)} gier · {len(pub) + 1} podstron · gry.js')
+    write(os.path.join(ROOT, 'docs', 'LINKI-ODPOWIEDZI.txt'),
+          build_links(pub, payload['generated_at']))
+
+    print(f'OK: {len(pub)} gier · {len(pub) + 1} podstron · gry.js · docs/LINKI-ODPOWIEDZI.txt')
     if missing:
         print('BRAKUJĄCE PLIKI:', file=sys.stderr)
         for m in sorted(set(missing)):

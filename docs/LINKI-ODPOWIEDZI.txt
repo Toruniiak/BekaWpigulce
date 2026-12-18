@@ -1,0 +1,227 @@
+LINKI DO ODPOWIEDZI — BekaWpigułce
+Wygenerowane: 2026-12-18 · 30 zagadek
+Wklejaj link w komentarzu pod odpowiednim postem na Facebooku.
+Plik generuje tools/build_games.py — nie edytuj ręcznie.
+========================================================================
+
+--- SAME LINKI (do szybkiego kopiowania) ---
+
+https://bekawpigulce.pl/odpowiedzi/zagadka-01/
+https://bekawpigulce.pl/odpowiedzi/zagadka-02/
+https://bekawpigulce.pl/odpowiedzi/zagadka-03/
+https://bekawpigulce.pl/odpowiedzi/zagadka-04/
+https://bekawpigulce.pl/odpowiedzi/zagadka-05/
+https://bekawpigulce.pl/odpowiedzi/zagadka-06/
+https://bekawpigulce.pl/odpowiedzi/zagadka-07/
+https://bekawpigulce.pl/odpowiedzi/zagadka-08/
+https://bekawpigulce.pl/odpowiedzi/zagadka-09/
+https://bekawpigulce.pl/odpowiedzi/zagadka-10/
+https://bekawpigulce.pl/odpowiedzi/zagadka-11/
+https://bekawpigulce.pl/odpowiedzi/zagadka-12/
+https://bekawpigulce.pl/odpowiedzi/zagadka-13/
+https://bekawpigulce.pl/odpowiedzi/zagadka-14/
+https://bekawpigulce.pl/odpowiedzi/zagadka-15/
+https://bekawpigulce.pl/odpowiedzi/zagadka-16/
+https://bekawpigulce.pl/odpowiedzi/zagadka-17/
+https://bekawpigulce.pl/odpowiedzi/zagadka-18/
+https://bekawpigulce.pl/odpowiedzi/zagadka-19/
+https://bekawpigulce.pl/odpowiedzi/zagadka-20/
+https://bekawpigulce.pl/odpowiedzi/zagadka-21/
+https://bekawpigulce.pl/odpowiedzi/zagadka-22/
+https://bekawpigulce.pl/odpowiedzi/zagadka-23/
+https://bekawpigulce.pl/odpowiedzi/zagadka-24/
+https://bekawpigulce.pl/odpowiedzi/zagadka-25/
+https://bekawpigulce.pl/odpowiedzi/zagadka-26/
+https://bekawpigulce.pl/odpowiedzi/zagadka-27/
+https://bekawpigulce.pl/odpowiedzi/zagadka-28/
+https://bekawpigulce.pl/odpowiedzi/zagadka-29/
+https://bekawpigulce.pl/odpowiedzi/zagadka-30/
+
+========================================================================
+
+--- LINKI Z OPISEM (żeby dopasować do właściwego posta) ---
+
+ZAGADKA #01 — Ciąg liczb — co dalej?
+  Kategoria:   Matematyczne
+  Odpowiedź:   32
+  Wyjaśnienie: Każda kolejna liczba jest dwa razy większa od poprzedniej.
+  LINK: https://bekawpigulce.pl/odpowiedzi/zagadka-01/
+
+ZAGADKA #02 — Co tu nie pasuje?
+  Kategoria:   Logiczne
+  Odpowiedź:   STÓŁ
+  Wyjaśnienie: Kot, pies i koń to zwierzęta. Stół jest meblem.
+  LINK: https://bekawpigulce.pl/odpowiedzi/zagadka-02/
+
+ZAGADKA #03 — Ile miesięcy ma 28 dni?
+  Kategoria:   Logiczne
+  Odpowiedź:   12
+  Wyjaśnienie: Każdy z 12 miesięcy ma co najmniej 28 dni.
+  LINK: https://bekawpigulce.pl/odpowiedzi/zagadka-03/
+
+ZAGADKA #04 — Policz siódemki
+  Kategoria:   Spostrzegawczość
+  Odpowiedź:   4
+  Wyjaśnienie: Cyfra 7 pojawia się cztery razy.
+  LINK: https://bekawpigulce.pl/odpowiedzi/zagadka-04/
+
+ZAGADKA #05 — Ułóż słowo z liter A, K, O, T
+  Kategoria:   Słowne
+  Odpowiedź:   KOTA
+  Wyjaśnienie: Z liter A, K, O, T można ułożyć słowo „KOTA”.
+  LINK: https://bekawpigulce.pl/odpowiedzi/zagadka-05/
+
+ZAGADKA #06 — Kilogram piór czy kilogram żelaza?
+  Kategoria:   Logiczne
+  Odpowiedź:   WAŻĄ TYLE SAMO
+  Wyjaśnienie: Jeden kilogram piór i jeden kilogram żelaza ważą po kilogramie.
+  LINK: https://bekawpigulce.pl/odpowiedzi/zagadka-06/
+
+ZAGADKA #07 — Dokończ przysłowie: gdzie kucharek sześć…
+  Kategoria:   Słowne
+  Odpowiedź:   TAM NIE MA CO JEŚĆ
+  Wyjaśnienie: To znane dokończenie przysłowia: „Gdzie kucharek sześć, tam nie ma co jeść”.
+  LINK: https://bekawpigulce.pl/odpowiedzi/zagadka-07/
+
+ZAGADKA #08 — Kolejność działań: 8 + 2 × 3
+  Kategoria:   Matematyczne
+  Odpowiedź:   14
+  Wyjaśnienie: Najpierw mnożenie: 2 × 3 = 6. Potem 8 + 6 = 14.
+  LINK: https://bekawpigulce.pl/odpowiedzi/zagadka-08/
+
+ZAGADKA #09 — Zgadnij zwierzę po opisie
+  Kategoria:   Opisowe
+  Odpowiedź:   ŻYRAFA
+  Wyjaśnienie: Długa szyja i sięganie do wysokich gałęzi wskazują na żyrafę.
+  LINK: https://bekawpigulce.pl/odpowiedzi/zagadka-09/
+
+ZAGADKA #10 — Znajdź inny zapis
+  Kategoria:   Spostrzegawczość
+  Odpowiedź:   TRZECI ZAPIS
+  Wyjaśnienie: Tylko trzeci zapis to ABBB. Pozostałe to ABBA.
+  LINK: https://bekawpigulce.pl/odpowiedzi/zagadka-10/
+
+ZAGADKA #11 — Jaki dzień trzy dni po wtorku?
+  Kategoria:   Logiczne
+  Odpowiedź:   PIĄTEK
+  Wyjaśnienie: Po wtorku są środa, czwartek i piątek.
+  LINK: https://bekawpigulce.pl/odpowiedzi/zagadka-11/
+
+ZAGADKA #12 — Zagadka z zapałkami
+  Kategoria:   Logiczne
+  Odpowiedź:   ZADANIE NIEJEDNOZNACZNE
+  Wyjaśnienie: Układ zapałek nie został pokazany, więc nie da się rzetelnie potwierdzić jednego rozwiązania.
+  UWAGA: Zagadka wymaga poprawy — treść pytania jest niepełna.
+  LINK: https://bekawpigulce.pl/odpowiedzi/zagadka-12/
+
+ZAGADKA #13 — Ma zęby, a nie gryzie
+  Kategoria:   Opisowe
+  Odpowiedź:   GRZEBIEŃ
+  Wyjaśnienie: Grzebień ma zęby, ale nie służą one do jedzenia.
+  LINK: https://bekawpigulce.pl/odpowiedzi/zagadka-13/
+
+ZAGADKA #14 — Ile liter ma słowo „DOM”?
+  Kategoria:   Słowne
+  Odpowiedź:   3
+  Wyjaśnienie: Słowo „DOM” składa się z trzech liter.
+  LINK: https://bekawpigulce.pl/odpowiedzi/zagadka-14/
+
+ZAGADKA #15 — Dłoń do ręki, jak… do nogi
+  Kategoria:   Logiczne
+  Odpowiedź:   STOPA
+  Wyjaśnienie: Dłoń jest częścią ręki, a stopa częścią nogi.
+  LINK: https://bekawpigulce.pl/odpowiedzi/zagadka-15/
+
+ZAGADKA #16 — Zabrałeś dwa jabłka — ile masz?
+  Kategoria:   Logiczne
+  Odpowiedź:   2
+  Wyjaśnienie: Zabrałeś dwa jabłka, więc masz dwa.
+  LINK: https://bekawpigulce.pl/odpowiedzi/zagadka-16/
+
+ZAGADKA #17 — Ciąg liczb co 5 — co dalej?
+  Kategoria:   Matematyczne
+  Odpowiedź:   25
+  Wyjaśnienie: Do każdej liczby dodajemy 5.
+  LINK: https://bekawpigulce.pl/odpowiedzi/zagadka-17/
+
+ZAGADKA #18 — Przedmiot na literę K
+  Kategoria:   Słowne
+  Odpowiedź:   ZAGADKA MA BŁĄD
+  Wyjaśnienie: „Kłódka” nie kończy się na K. Treść pytania wymaga poprawienia przed publikacją.
+  UWAGA: Zagadka wymaga poprawy — treść pytania zawiera błąd.
+  LINK: https://bekawpigulce.pl/odpowiedzi/zagadka-18/
+
+ZAGADKA #19 — Który z nich jest ssakiem?
+  Kategoria:   Wiedza
+  Odpowiedź:   B
+  Wyjaśnienie: Wieloryb jest ssakiem. Ryby oddychają skrzelami, a nietoperze są ssakami.
+  LINK: https://bekawpigulce.pl/odpowiedzi/zagadka-19/
+
+ZAGADKA #20 — Można to złapać, choć nie jest przedmiotem
+  Kategoria:   Opisowe
+  Odpowiedź:   PRZEZIĘBIENIE
+  Wyjaśnienie: Można „złapać” przeziębienie, choć nie jest ono przedmiotem.
+  LINK: https://bekawpigulce.pl/odpowiedzi/zagadka-20/
+
+ZAGADKA #21 — Ciąg liter: A, C, E, G, ?
+  Kategoria:   Słowne
+  Odpowiedź:   I
+  Wyjaśnienie: W ciągu przeskakujemy co jedną literę: A, C, E, G, I.
+  LINK: https://bekawpigulce.pl/odpowiedzi/zagadka-21/
+
+ZAGADKA #22 — Co łączy zamek, klucz i drzwi?
+  Kategoria:   Logiczne
+  Odpowiedź:   OTWIERANIE
+  Wyjaśnienie: Zamek, klucz i drzwi łączy otwieranie oraz zamykanie.
+  LINK: https://bekawpigulce.pl/odpowiedzi/zagadka-22/
+
+ZAGADKA #23 — Ile reszty z 10 zł?
+  Kategoria:   Matematyczne
+  Odpowiedź:   3 ZŁ
+  Wyjaśnienie: 10 zł − 7 zł = 3 zł.
+  LINK: https://bekawpigulce.pl/odpowiedzi/zagadka-23/
+
+ZAGADKA #24 — Ile kotów w ciągu?
+  Kategoria:   Spostrzegawczość
+  Odpowiedź:   DWA KOTY
+  Wyjaśnienie: Kot pojawia się na pierwszym i czwartym miejscu.
+  LINK: https://bekawpigulce.pl/odpowiedzi/zagadka-24/
+
+ZAGADKA #25 — Ma miasta i lasy, ale bez domów i drzew
+  Kategoria:   Opisowe
+  Odpowiedź:   MAPA
+  Wyjaśnienie: Mapa przedstawia miasta i lasy, ale nie zawiera prawdziwych domów ani drzew.
+  LINK: https://bekawpigulce.pl/odpowiedzi/zagadka-25/
+
+ZAGADKA #26 — Ile trójkątów widzisz?
+  Kategoria:   Spostrzegawczość
+  Odpowiedź:   6
+  Wyjaśnienie: Na grafice widać sześć osobnych trójkątów.
+  LINK: https://bekawpigulce.pl/odpowiedzi/zagadka-26/
+
+ZAGADKA #27 — Kto śpi w gawrze?
+  Kategoria:   Wiedza
+  Odpowiedź:   NIEDŹWIEDŹ
+  Wyjaśnienie: Gawra to legowisko, w którym niedźwiedź może spędzać okres zimowy.
+  LINK: https://bekawpigulce.pl/odpowiedzi/zagadka-27/
+
+ZAGADKA #28 — Co nie jest warzywem korzeniowym?
+  Kategoria:   Wiedza
+  Odpowiedź:   JABŁKO
+  Wyjaśnienie: Marchew, pietruszka i seler to warzywa korzeniowe; jabłko jest owocem.
+  LINK: https://bekawpigulce.pl/odpowiedzi/zagadka-28/
+
+ZAGADKA #29 — Im więcej zabierasz, tym większa
+  Kategoria:   Opisowe
+  Odpowiedź:   DZIURA
+  Wyjaśnienie: Im więcej ziemi wykopujesz, tym większa robi się dziura.
+  LINK: https://bekawpigulce.pl/odpowiedzi/zagadka-29/
+
+ZAGADKA #30 — Cztery córki i jeden brat — ile dzieci?
+  Kategoria:   Logiczne
+  Odpowiedź:   5
+  Wyjaśnienie: Cztery córki mają jednego wspólnego brata: razem pięcioro dzieci.
+  LINK: https://bekawpigulce.pl/odpowiedzi/zagadka-30/
+
+========================================================================
+Wszystkie odpowiedzi: https://bekawpigulce.pl/odpowiedzi/

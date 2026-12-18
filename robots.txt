@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /panel-admina.html
 Disallow: /skarbiec/
+Disallow: /docs/LINKI-ODPOWIEDZI.txt
